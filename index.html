@@ -1,845 +1,293 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="style.css">
-  <title>My Website</title>
-  <style>
-    @import 'https://fonts.googleapis.com/css?family=Montserrat:300, 400, 700&display=swap';
-    * {
-      padding: 0;
-      margin: 0;
-      box-sizing: border-box;
-    }
-    html {
-      font-size: 10px;
-      font-family: 'Montserrat', sans-serif;
-      scroll-behavior: smooth;
-    }
-    a {
-      text-decoration: none;
-    }
-    .container {
-      min-height: 100vh;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    img {
-      height: 100%;
-      width: 100%;
-      object-fit: cover;
-    }
-    p {
-      color: black;
-      font-size: 1.4rem;
-      margin-top: 5px;
-      line-height: 2.5rem;
-      font-weight: 300;
-      letter-spacing: 0.05rem;
-    }
-    .section-title {
-      font-size: 4rem;
-      font-weight: 300;
-      color: black;
-      margin-bottom: 10px;
-      text-transform: uppercase;
-      letter-spacing: 0.2rem;
-      text-align: center;
-    }
-    .section-title span {
-      color: crimson;
-    }
-
-    .cta {
-      display: inline-block;
-      padding: 10px 30px;
-      color: white;
-      background-color: transparent;
-      border: 2px solid crimson;
-      font-size: 2rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1rem;
-      margin-top: 30px;
-      transition: 0.3s ease;
-      transition-property: background-color, color;
-    }
-    .cta:hover {
-      color: white;
-      background-color: crimson;
-    }
-    .brand h1 {
-      font-size: 3rem;
-      text-transform: uppercase;
-      color: white;
-    }
-    .brand h1 span {
-      color: crimson;
-    }
-
-    /* Header section */
-    #header {
-      position: fixed;
-      z-index: 1000;
-      left: 0;
-      top: 0;
-      width: 100vw;
-      height: auto;
-    }
-    #header .header {
-      min-height: 8vh;
-      background-color: rgba(31, 30, 30, 0.24);
-      transition: 0.3s ease background-color;
-    }
-    #header .nav-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      height: 100%;
-      max-width: 1300px;
-      padding: 0 10px;
-    }
-    #header .nav-list ul {
-      list-style: none;
-      position: absolute;
-      background-color: rgb(31, 30, 30);
-      width: 100vw;
-      height: 100vh;
-      left: 100%;
-      top: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      z-index: 1;
-      overflow-x: hidden;
-      transition: 0.5s ease left;
-    }
-    #header .nav-list ul.active {
-      left: 0%;
-    }
-    #header .nav-list ul a {
-      font-size: 2.5rem;
-      font-weight: 500;
-      letter-spacing: 0.2rem;
-      text-decoration: none;
-      color: white;
-      text-transform: uppercase;
-      padding: 20px;
-      display: block;
-    }
-    #header .nav-list ul a::after {
-      content: attr(data-after);
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) scale(0);
-      color: rgba(240, 248, 255, 0.021);
-      font-size: 13rem;
-      letter-spacing: 50px;
-      z-index: -1;
-      transition: 0.3s ease letter-spacing;
-    }
-    #header .nav-list ul li:hover a::after {
-      transform: translate(-50%, -50%) scale(1);
-      letter-spacing: initial;
-    }
-    #header .nav-list ul li:hover a {
-      color: crimson;
-    }
-    #header .hamburger {
-      height: 60px;
-      width: 60px;
-      display: inline-block;
-      border: 3px solid white;
-      border-radius: 50%;
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 100;
-      cursor: pointer;
-      transform: scale(0.8);
-      margin-right: 20px;
-    }
-    #header .hamburger:after {
-      position: absolute;
-      content: '';
-      height: 100%;
-      width: 100%;
-      border-radius: 50%;
-      border: 3px solid white;
-      animation: hamburger_puls 1s ease infinite;
-    }
-    #header .hamburger .bar {
-      height: 2px;
-      width: 30px;
-      position: relative;
-      background-color: white;
-      z-index: -1;
-    }
-    #header .hamburger .bar::after,
-    #header .hamburger .bar::before {
-      content: '';
-      position: absolute;
-      height: 100%;
-      width: 100%;
-      left: 0;
-      background-color: white;
-      transition: 0.3s ease;
-      transition-property: top, bottom;
-    }
-    #header .hamburger .bar::after {
-      top: 8px;
-    }
-    #header .hamburger .bar::before {
-      bottom: 8px;
-    }
-    #header .hamburger.active .bar::before {
-      bottom: 0;
-    }
-    #header .hamburger.active .bar::after {
-      top: 0;
-    }
-    /* End Header section */
-
-    /* Hero Section */
-    #hero {
-      background-image: url(images/background.jpg);
-      background-size: cover;
-      background-position: top center;
-      position: relative;
-      z-index: 1;
-    }
-    #hero::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0;
-      height: 100%;
-      width: 100%;
-      background-color: black;
-      opacity: 0.5;
-      z-index: -1;
-    }
-    #hero .hero {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 50px;
-      justify-content: flex-start;
-    }
-    #hero h1 {
-      display: block;
-      width: fit-content;
-      font-size: 4rem;
-      position: relative;
-      color: transparent;
-      animation: text_reveal 0.5s ease forwards;
-      animation-delay: 1s;
-    }
-    #hero h1:nth-child(1) {
-      animation-delay: 1s;
-    }
-    #hero h1:nth-child(2) {
-      animation-delay: 2s;
-    }
-    #hero h1:nth-child(3) {
-      animation: text_reveal_name 0.5s ease forwards;
-      animation-delay: 3s;
-    }
-    #hero h1 span {
-      position: absolute;
-      top: 0;
-      left: 0;
-      height: 100%;
-      width: 0;
-      background-color: crimson;
-      animation: text_reveal_box 1s ease;
-      animation-delay: 0.5s;
-    }
-    #hero h1:nth-child(1) span {
-      animation-delay: 0.5s;
-    }
-    #hero h1:nth-child(2) span {
-      animation-delay: 1.5s;
-    }
-    #hero h1:nth-child(3) span {
-      animation-delay: 2.5s;
-    }
-
-    /* End Hero Section */
-
-    /* Services Section */
-    #services .services {
-      flex-direction: column;
-      text-align: center;
-      max-width: 1500px;
-      margin: 0 auto;
-      padding: 100px 0;
-    }
-    #services .service-top {
-      max-width: 500px;
-      margin: 0 auto;
-    }
-    #services .service-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 50px;
-    }
-    #services .service-item {
-      flex-basis: 80%;
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      flex-direction: column;
-      padding: 30px;
-      border-radius: 10px;
-      background-image: url(images/download.jpg);
-      background-size: cover;
-      margin: 10px 5%;
-      position: relative;
-      z-index: 1;
-      overflow: hidden;
-    }
-    #services .service-item::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0;
-      height: 100%;
-      width: 100%;
-      background-image: linear-gradient(60deg, #29323c 0%, #485563 100%);
-      opacity: 0.9;
-      z-index: -1;
-    }
-    #services .service-bottom .icon {
-      height: 80px;
-      width: 80px;
-      margin-bottom: 20px;
-    }
-    #services .service-item h2 {
-      font-size: 2rem;
-      color: white;
-      margin-bottom: 10px;
-      text-transform: uppercase;
-    }
-    #services .service-item p {
-      color: white;
-      text-align: left;
-    }
-    /* End Services Section */
-
-    /* Projects section */
-    #projects .projects {
-      flex-direction: column;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 100px 0;
-    }
-    #projects .projects-header h1 {
-      margin-bottom: 50px;
-    }
-    #projects .all-projects {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-    }
-    #projects .project-item {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-      width: 80%;
-      margin: 20px auto;
-      overflow: hidden;
-      border-radius: 10px;
-    }
-    #projects .project-info {
-      padding: 30px;
-      flex-basis: 50%;
-      height: 100%;
-      display: flex;
-      align-items: flex-start;
-      justify-content: center;
-      flex-direction: column;
-      background-image: linear-gradient(60deg, #29323c 0%, #485563 100%);
-      color: white;
-    }
-    #projects .project-info h1 {
-      font-size: 4rem;
-      font-weight: 500;
-    }
-    #projects .project-info h2 {
-      font-size: 1.8rem;
-      font-weight: 500;
-      margin-top: 10px;
-    }
-    #projects .project-info p {
-      color: white;
-    }
-    #projects .project-img {
-      flex-basis: 50%;
-      height: 50px;
-      overflow: hidden;
-      position: relative;
-    }
-    #projects .project-img:after {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: 0;
-      height: 100%;
-      width: 100%;
-      background-image: linear-gradient(60deg, #29323c 0%, #485563 100%);
-      opacity: 0.7;
-    }
-    #projects .project-img img {
-      transition: 0.3s ease transform;
-    }
-    #projects .project-item:hover .project-img img {
-      transform: scale(1.1);
-    }
-    /* End Projects section */
-
-    /* About Section */
-    #about .about {
-      flex-direction: column-reverse;
-      text-align: center;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 100px 20px;
-    }
-    #about .col-left {
-      width: 250px;
-      height: 360px;
-    }
-    #about .col-right {
-      width: 100%;
-    }
-    #about .col-right h2 {
-      font-size: 1.8rem;
-      font-weight: 500;
-      letter-spacing: 0.2rem;
-      margin-bottom: 10px;
-    }
-    #about .col-right p {
-      margin-bottom: 20px;
-    }
-    #about .col-right .cta {
-      color: black;
-      margin-bottom: 50px;
-      padding: 10px 20px;
-      font-size: 2rem;
-    }
-    #about .col-left .about-img {
-      height: 100%;
-      width: 100%;
-      position: relative;
-      border: 10px solid white;
-    }
-    #about .col-left .about-img::after {
-      content: '';
-      position: absolute;
-      left: -33px;
-      top: 19px;
-      height: 98%;
-      width: 98%;
-      border: 7px solid crimson;
-      z-index: -1;
-    }
-    /* End About Section */
-
-    /* contact Section */
-    #contact .contact {
-      flex-direction: column;
-      max-width: 1200px;
-      margin: 0 auto;
-      width: 90%;
-    }
-    #contact .contact-items {
-      /* max-width: 400px; */
-      width: 100%;
-    }
-    #contact .contact-item {
-      width: 80%;
-      padding: 20px;
-      text-align: center;
-      border-radius: 10px;
-      padding: 30px;
-      margin: 30px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-direction: column;
-      box-shadow: 0px 0px 18px 0 #0000002c;
-      transition: 0.3s ease box-shadow;
-    }
-    #contact .contact-item:hover {
-      box-shadow: 0px 0px 5px 0 #0000002c;
-    }
-    #contact .icon {
-      width: 70px;
-      margin: 0 auto;
-      margin-bottom: 10px;
-    }
-    #contact .contact-info h1 {
-      font-size: 2.5rem;
-      font-weight: 500;
-      margin-bottom: 5px;
-    }
-    #contact .contact-info h2 {
-      font-size: 1.3rem;
-      line-height: 2rem;
-      font-weight: 500;
-    }
-    /*End contact Section */
-
-    /* Footer */
-    #footer {
-      background-image: linear-gradient(60deg, #29323c 0%, #485563 100%);
-    }
-    #footer .footer {
-      min-height: 200px;
-      flex-direction: column;
-      padding-top: 50px;
-      padding-bottom: 10px;
-    }
-    #footer h2 {
-      color: white;
-      font-weight: 500;
-      font-size: 1.8rem;
-      letter-spacing: 0.1rem;
-      margin-top: 10px;
-      margin-bottom: 10px;
-    }
-    #footer .social-icon {
-      display: flex;
-      margin-bottom: 30px;
-    }
-    #footer .social-item {
-      height: 50px;
-      width: 50px;
-      margin: 0 5px;
-    }
-    #footer .social-item img {
-      filter: grayscale(1);
-      transition: 0.3s ease filter;
-    }
-    #footer .social-item:hover img {
-      filter: grayscale(0);
-    }
-    #footer p {
-      color: white;
-      font-size: 1.3rem;
-    }
-    /* End Footer */
-
-    /* Keyframes */
-    @keyframes hamburger_puls {
-      0% {
-        opacity: 1;
-        transform: scale(1);
-      }
-      100% {
-        opacity: 0;
-        transform: scale(1.4);
-      }
-    }
-    @keyframes text_reveal_box {
-      50% {
-        width: 100%;
-        left: 0;
-      }
-      100% {
-        width: 0;
-        left: 100%;
-      }
-    }
-    @keyframes text_reveal {
-      100% {
-        color: white;
-      }
-    }
-    @keyframes text_reveal_name {
-      100% {
-        color: crimson;
-        font-weight: 500;
-      }
-    }
-    /* End Keyframes */
-
-    /* Media Query For Tablet */
-    @media only screen and (min-width: 768px) {
-      .cta {
-        font-size: 2.5rem;
-        padding: 20px 60px;
-      }
-      h1.section-title {
-        font-size: 6rem;
-      }
-
-      /* Hero */
-      #hero h1 {
-        font-size: 7rem;
-      }
-      /* End Hero */
-
-      /* Services Section */
-      #services .service-bottom .service-item {
-        flex-basis: 45%;
-        margin: 2.5%;
-      }
-      /* End Services Section */
-
-      
-
-      /* About */
-      #about .about {
-        flex-direction: row;
-      }
-      #about .col-left {
-        width: 600px;
-        height: 400px;
-        padding-left: 60px;
-      }
-      #about .about .col-left .about-img::after {
-        left: -45px;
-        top: 34px;
-        height: 98%;
-        width: 98%;
-        border: 10px solid crimson;
-      }
-      #about .col-right {
-        text-align: left;
-        padding: 30px;
-      }
-      #about .col-right h1 {
-        text-align: left;
-      }
-      /* End About */
-
-      /* contact  */
-      #contact .contact {
-        flex-direction: column;
-        padding: 100px 0;
-        align-items: center;
-        justify-content: center;
-        min-width: 20vh;
-      }
-      #contact .contact-items {
-        width: 100%;
-        display: flex;
-        flex-direction: row;
-        justify-content: space-evenly;
-        margin: 0;
-      }
-      #contact .contact-item {
-        width: 30%;
-        margin: 0;
-        flex-direction: row;
-      }
-      #contact .contact-item .icon {
-        height: 100px;
-        width: 100px;
-      }
-      #contact .contact-item .icon img {
-        object-fit: contain;
-      }
-      #contact .contact-item .contact-info {
-        width: 100%;
-        text-align: left;
-        padding-left: 20px;
-      }
-      /* End contact  */
-    }
-    /* End Media Query For Tablet */
-
-    /* Media Query For Desktop */
-    @media only screen and (min-width: 1200px) {
-      /* header */
-      #header .hamburger {
-        display: none;
-      }
-      #header .nav-list ul {
-        position: initial;
-        display: block;
-        height: auto;
-        width: fit-content;
-        background-color: transparent;
-      }
-      #header .nav-list ul li {
-        display: inline-block;
-      }
-      #header .nav-list ul li a {
-        font-size: 1.8rem;
-      }
-      #header .nav-list ul a:after {
-        display: none;
-      }
-      /* End header */
-
-      #services .service-bottom .service-item {
-        flex-basis: 22%;
-        margin: 1.5%;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nithin Akireddy, Lead Software Engineer</title>
+<meta name="description" content="Nithin Akireddy, Lead Software Development Engineer at Kimaru.ai. Backend, cloud and troubleshooting. Experience, projects, skills and education.">
+<meta name="theme-color" content="#0b0f1a">
+<meta name="color-scheme" content="dark light">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Nithin Akireddy, Lead Software Engineer">
+<meta property="og:description" content="Lead Software Development Engineer at Kimaru.ai. Backend, cloud and troubleshooting.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e3c070'/%3E%3Ctext x='32' y='46' font-size='38' font-weight='800' text-anchor='middle' font-family='system-ui,sans-serif' fill='%23161a24'%3EN%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');(function(){var t;try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;})();</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Nithin Akireddy","jobTitle":"Lead Software Development Engineer","worksFor":{"@type":"Organization","name":"Kimaru.ai"},"email":"mailto:nithin.a.dev@gmail.com","sameAs":["https://github.com/nithin988","https://www.linkedin.com/in/nithin-akireddy/"],"alumniOf":"VIT Amaravati"}</script>
+<link rel="preload" href="assets/fonts/RethinkSans-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/Newsreader-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
 </head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"></div>
+<canvas id="net" class="net" aria-hidden="true"></canvas>
 
-<body>
-  <!-- Header -->
-  <section id="header">
-    <div class="header container">
-      <div class="nav-bar">
-        <div class="brand">
-          <a href="#hero">
-            <h1><span>P</span>ort<span>F</span>olio</h1>
-          </a>
-        </div>
-        <div class="nav-list">
-          <div class="hamburger">
-            <div class="bar"></div>
-          </div>
+<header class="nav">
+  <div class="nav__in">
+    <a class="wordmark" href="#top" aria-label="Nithin Akireddy, back to top"><span class="mark" aria-hidden="true">N</span><span class="wm-full">Nithin Akireddy</span><span class="wm-short" aria-hidden="true">Nithin A</span></a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#experience">Experience</a>
+      <a href="#troubleshooting">Troubleshooting</a>
+      <a href="#code">Code</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <span class="nav__ind" aria-hidden="true"></span>
+    </nav>
+    <button class="btn btn--quiet btn--sm nav__jump" type="button" data-palette>Jump to <kbd>Ctrl K</kbd></button>
+    <button class="theme" type="button" aria-label="Switch to light theme" data-theme-toggle>
+      <svg class="sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+    </button>
+    <a class="btn btn--sm nav__cta" href="assets/Nithin_A_resume.pdf">Resume</a>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav aria-label="Sections, menu">
+        <a href="#experience">Experience</a>
+        <a href="#troubleshooting">Troubleshooting</a>
+        <a href="#code">Code</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#terminal">Terminal</a>
+        <a href="#contact">Contact</a>
+        <a href="assets/Nithin_A_resume.pdf">Resume</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero container" aria-labelledby="hero-h">
+    <div class="hero__copy">
+      <h1 id="hero-h" aria-label="Nithin Akireddy">Nithin Akireddy</h1>
+      <p class="hero__role">Lead Software Development Engineer, Kimaru.ai</p>
+      <p class="hero__lead">I lead delivery, build backend and cloud systems, and debug what breaks.</p>
+      <div class="hero__actions">
+        <a class="btn" href="assets/Nithin_A_resume.pdf">Download resume</a>
+        <a class="btn btn--quiet" href="mailto:nithin.a.dev@gmail.com">Email me</a>
+      </div>
+    </div>
+    <figure class="code" aria-label="A debugging session from my work">
+      <figcaption>debug.log</figcaption>
+      <pre><code><span class="ln ln--cmd" data-type="$ trace route-api">$ trace route-api</span>
+<span class="ln"><i>found </i><b class="bad">timeouts and rate limits</b></span>
+<span class="ln"><i>fix   </i>add a cache</span>
+<span class="ln"><i>fix   </i>add API-key failover</span>
+<span class="ln"><i>done  </i><b class="good">load time down 80%</b></span></code></pre>
+    </figure>
+  </section>
+
+  <section class="glance container" aria-label="At a glance">
+    <p><b>Kimaru.ai</b>Intern in May 2025, Lead in May 2026</p>
+    <p><b>B.Tech, Computer Science</b>VIT Amaravati, CGPA 8.76</p>
+    <p><b>Top 10 teams</b>VIT-AP National Hackathon 2022</p>
+  </section>
+
+  <div class="tools" role="group" aria-label="Tools I work with">
+    <div class="marquee" style="--speed:50s">
+      <ul class="marquee-track"><li>Java</li><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>SQL</li><li>Solidity</li><li>Node.js</li><li>Express.js</li><li>REST APIs</li><li>WebSocket</li></ul>
+      <ul class="marquee-track" aria-hidden="true"><li>Java</li><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>SQL</li><li>Solidity</li><li>Node.js</li><li>Express.js</li><li>REST APIs</li><li>WebSocket</li></ul>
+    </div>
+    <div class="marquee rev" style="--speed:62s">
+      <ul class="marquee-track"><li>Amazon EC2</li><li>GCP Cloud Run</li><li>Cloud Build</li><li>Docker</li><li>GitHub Actions</li><li>MySQL</li><li>Firestore</li><li>React</li><li>Vite</li><li>Storybook</li></ul>
+      <ul class="marquee-track" aria-hidden="true"><li>Amazon EC2</li><li>GCP Cloud Run</li><li>Cloud Build</li><li>Docker</li><li>GitHub Actions</li><li>MySQL</li><li>Firestore</li><li>React</li><li>Vite</li><li>Storybook</li></ul>
+    </div>
+  </div>
+
+  <section id="experience" class="container" aria-labelledby="exp-h">
+    <h2 id="exp-h" data-reveal>Experience</h2>
+    <ol class="roles">
+      <li class="role" data-reveal>
+        <p class="role__when">May 2026<br>to now</p>
+        <div class="role__body">
+          <h3>Lead Software Development Engineer</h3>
+          <p class="role__org">Kimaru.ai</p>
           <ul>
-            <li><a href="#hero" data-after="Home">Home</a></li>
-            <li><a href="#services" data-after="Service">Skills</a></li>
-            <li><a href="#about" data-after="About">About</a></li>
-            <li><a href="#contact" data-after="Contact">Contact</a></li>
+            <li>Own the architecture that onboards enterprise clients without code changes.</li>
+            <li>Lead founder-led product demos.</li>
+            <li>Built the internal project platform on GCP Cloud Run and Firestore.</li>
           </ul>
         </div>
-      </div>
+        <p class="chips role__stack"><span>GCP Cloud Run</span><span>Firestore</span><span>TypeScript</span></p>
+      </li>
+      <li class="role" data-reveal>
+        <p class="role__when">Aug 2025<br>to Apr 2026</p>
+        <div class="role__body">
+          <h3>Software Development Engineer</h3>
+          <p class="role__org">Kimaru.ai</p>
+          <ul>
+            <li>Cloud cost, caching and failover, and a TypeScript migration.</li>
+          </ul>
+        </div>
+        <p class="chips role__stack"><span>Docker</span><span>Amazon EC2</span><span>Caching</span><span>TypeScript</span></p>
+      </li>
+      <li class="role" data-reveal>
+        <p class="role__when">May 2025<br>to Jul 2025</p>
+        <div class="role__body">
+          <h3>Software Development Engineer Intern</h3>
+          <p class="role__org">Kimaru.ai</p>
+          <ul>
+            <li>API test automation and a shared component library.</li>
+          </ul>
+        </div>
+        <p class="chips role__stack"><span>Postman</span><span>Material UI</span></p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="troubleshooting" class="container" aria-labelledby="ts-h">
+    <h2 id="ts-h" data-reveal>Troubleshooting</h2>
+    <table class="cases" data-reveal>
+      <thead><tr><th scope="col">Symptom</th><th scope="col">Fix</th><th scope="col">Result</th></tr></thead>
+      <tbody>
+        <tr><td data-label="Symptom">Route API timeouts and rate limits</td><td data-label="Fix">Cache layer and automatic API-key failover</td><td data-label="Result"><b data-count="80" data-suffix="%">80%</b> faster loads</td></tr>
+        <tr><td data-label="Symptom">Runtime errors in a 10,000-line codebase</td><td data-label="Fix">Modular TypeScript; business logic split from presentation</td><td data-label="Result"><b data-count="40" data-suffix="%">40%</b> fewer runtime errors</td></tr>
+        <tr><td data-label="Symptom">Cloud cost</td><td data-label="Fix">Docker containers and right-sized AWS EC2</td><td data-label="Result"><b data-count="52" data-suffix="%">52%</b> lower cost at <b data-count="99.9" data-dec="1" data-suffix="%">99.9%</b> availability</td></tr>
+        <tr><td data-label="Symptom">Manual QA load</td><td data-label="Fix">Ten-plus Postman suites</td><td data-label="Result"><b data-count="25" data-suffix="%">25%</b> less manual QA</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="code" class="container" aria-labelledby="code-h">
+    <h2 id="code-h" data-reveal>The failover, in code</h2>
+    <div class="walk" data-reveal>
+      <ol class="walk__steps">
+        <li><button type="button" data-step="1" aria-pressed="true"><b>1</b>Check the cache</button></li>
+        <li><button type="button" data-step="2" aria-pressed="false"><b>2</b>Try the first API key</button></li>
+        <li><button type="button" data-step="3" aria-pressed="false"><b>3</b>Rate-limited? Try the next key</button></li>
+        <li><button type="button" data-step="4" aria-pressed="false"><b>4</b>Store the result and return it</button></li>
+      </ol>
+      <figure class="code walk__code">
+        <figcaption>route.ts, a sketch of the pattern behind the 80% faster loads</figcaption>
+        <pre><code><span class="cl"><span class="k">async function</span> <span class="f">route</span>(req: <span class="ty">Req</span>): <span class="ty">Promise</span>&lt;<span class="ty">Route</span>&gt; {</span>
+<span class="cl" data-s="1">  <span class="k">const</span> hit = cache.<span class="f">get</span>(req.key);</span>
+<span class="cl" data-s="1">  <span class="k">if</span> (hit) <span class="k">return</span> hit;</span>
+<span class="cl" data-s="2">  <span class="k">for</span> (<span class="k">const</span> key <span class="k">of</span> apiKeys) {</span>
+<span class="cl" data-s="2">    <span class="k">const</span> res = <span class="k">await</span> <span class="f">call</span>(key, req);</span>
+<span class="cl" data-s="3">    <span class="k">if</span> (res.status === <span class="num">429</span>) <span class="k">continue</span>;</span>
+<span class="cl" data-s="4">    cache.<span class="f">set</span>(req.key, res.data);</span>
+<span class="cl" data-s="4">    <span class="k">return</span> res.data;</span>
+<span class="cl">  }</span>
+<span class="cl" data-s="3">  <span class="k">throw new</span> <span class="ty">Error</span>(<span class="str">"all keys rate-limited"</span>);</span>
+<span class="cl">}</span></code></pre>
+      </figure>
     </div>
   </section>
-  <!-- End Header -->
 
+  <section id="projects" class="container" aria-labelledby="proj-h">
+    <h2 id="proj-h" data-reveal>Selected projects</h2>
+    <div class="cards">
+      <article class="card card--wide" data-reveal>
+        <figure class="card__shot"><img src="assets/dsa-mastery.png" width="800" height="608" loading="lazy" alt="DSA Mastery course page with topic cards"></figure>
+        <div class="card__body">
+          <h3>DSA Mastery</h3>
+          <p>Nineteen DSA topics with step-through animations and Java and Python code, plus a twenty-page system design course.</p>
+          <p class="chips"><span>Java</span><span>Python</span><span>JavaScript</span></p>
+          <p class="card__links"><a href="https://nithin988.github.io/dsa-mastery/">Read it live</a><a href="https://github.com/nithin988/dsa-mastery">Source on GitHub</a></p>
+        </div>
+      </article>
+      <article class="card" data-reveal>
+        <div class="card__body">
+          <h3>buyCrypt trading platform</h3>
+          <p>A trading platform wired to REST APIs for live prices, with an Atomic Design Storybook library.</p>
+          <ol class="flow" aria-label="Request path">
+            <li>Storybook UI</li><li class="flow__line" aria-hidden="true"></li><li>REST APIs</li><li class="flow__line" aria-hidden="true"></li><li>Live prices</li>
+          </ol>
+          <p class="chips"><span>React</span><span>Material UI</span><span>Storybook</span></p>
+          <p class="card__links"><a href="https://github.com/jaswanth-akireddy/Crypto_trading_website">Code on GitHub</a></p>
+        </div>
+      </article>
+      <article class="card" data-reveal>
+        <div class="card__body">
+          <h3>Decentralized real-time app</h3>
+          <p>On-chain transactions with MetaMask sign-in and WebSocket state sync across live sessions.</p>
+          <ol class="flow" aria-label="Request path">
+            <li>MetaMask</li><li class="flow__line" aria-hidden="true"></li><li>Solidity</li><li class="flow__line" aria-hidden="true"></li><li>WebSocket</li>
+          </ol>
+          <p class="chips"><span>React</span><span>Node.js</span><span>Solidity</span></p>
+        </div>
+      </article>
+    </div>
+  </section>
 
-  <!--  SeHeroction  -->
-  <section id="hero">
-    <div class="hero container">
+  <section id="skills" class="container" aria-labelledby="skills-h">
+    <h2 id="skills-h" data-reveal>Skills</h2>
+    <dl class="skills" data-reveal>
+      <div><dt>Languages</dt><dd><span>Java</span><span>Python</span><span>TypeScript</span><span>JavaScript</span><span>SQL</span><span>Solidity</span></dd></div>
+      <div><dt>Backend and data</dt><dd><span>Node.js</span><span>Express.js</span><span>REST APIs</span><span>WebSocket</span><span>MySQL</span><span>Firestore</span></dd></div>
+      <div><dt>Cloud and delivery</dt><dd><span>Amazon EC2</span><span>GCP Cloud Run</span><span>Cloud Build</span><span>Docker</span><span>GitHub Actions</span></dd></div>
+      <div><dt>Frontend</dt><dd><span>React</span><span>Vite</span><span>TanStack Query</span><span>Tailwind CSS</span><span>Material UI</span><span>Storybook</span></dd></div>
+    </dl>
+  </section>
+
+  <section id="education" class="container" aria-labelledby="edu-h">
+    <h2 id="edu-h" data-reveal>Education and recognition</h2>
+    <div class="edu" data-reveal>
+      <div><h3>B.Tech, Computer Science</h3><p>VIT Amaravati, 2021 to 2025. CGPA 8.76.</p></div>
+      <div><h3>Hackathon</h3><p>Top 10 teams, VIT-AP National Hackathon 2022.</p></div>
+      <div><h3>LeetCode</h3><p>Five-plus badges, including 50-day and 100-day streaks.</p></div>
+    </div>
+  </section>
+  <section id="terminal" class="container" aria-labelledby="term-h">
+    <h2 id="term-h" data-reveal>Ask the terminal</h2>
+    <div class="term code" data-reveal>
+      <figcaption>nithin@portfolio</figcaption>
+      <div class="term__out" role="log" aria-live="polite" aria-label="Terminal output"></div>
+      <form class="term__form" autocomplete="off">
+        <label for="term-in" class="term__ps">$</label>
+        <input id="term-in" type="text" spellcheck="false" autocapitalize="off" placeholder="type help, or pick a command">
+      </form>
+      <p class="term__chips"><button type="button" data-cmd="whoami">whoami</button><button type="button" data-cmd="experience">experience</button><button type="button" data-cmd="troubleshoot">troubleshoot</button><button type="button" data-cmd="skills">skills</button><button type="button" data-cmd="projects">projects</button><button type="button" data-cmd="contact">contact</button></p>
+    </div>
+  </section>
+</main>
+
+<footer id="contact" class="foot">
+  <div class="container">
+    <div class="foot__cta">
+      <h2>Let’s talk</h2>
+      <a class="foot__mail" href="mailto:nithin.a.dev@gmail.com">nithin.a.dev@gmail.com</a>
+    </div>
+    <div class="foot__cols">
+      <nav aria-label="Footer sections">
+        <h3>Sections</h3>
+        <ul>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#troubleshooting">Troubleshooting</a></li>
+          <li><a href="#code">Code</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#education">Education</a></li>
+        </ul>
+      </nav>
       <div>
-        <h1>Hello, <span></span></h1>
-        <h1>This is <span></span></h1>
-        <h1>Nithin Akireddy <span></span></h1>
-        <a href="#ABOUT" type="button" class="cta">Portfolio</a>
+        <h3>Elsewhere</h3>
+        <ul>
+          <li><a href="https://github.com/nithin988">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/nithin-akireddy/">LinkedIn</a></li>
+          <li><a href="mailto:nithin.a.dev@gmail.com">Email</a></li>
+          <li><a href="tel:9121406067">Call 9121406067</a></li>
+          <li><a href="assets/Nithin_A_resume.pdf">Resume (PDF)</a></li>
+        </ul>
       </div>
-    </div>
-  </section>
-  <!-- End Hero Section  -->
-
-  <!-- Service Section -->
-  <section id="services">
-    <div class="services container">
-      <div class="service-top">
-        <h1 class="section-title">EDU<span>CAT</span>ION</h1>
-        <p>I am pretty decent at communication skills.<br>I am good at PYTHON, HTML, CSS, JAVASCRIPT.<br>
-          Now I am learnig front end development. </p>
-      </div>
-      <div class="service-bottom">
-        <div class="service-item">
-          <div class="icon"><img src="https://img.icons8.com/bubbles/100/000000/services.png" /></div>
-          <h2>10th class</h2>
-          <p>Thrividha high school</p>
-          <p>Nuzvid,krishna dist,Andhra Pradesh</p>
-          <p>Year of passing out(2019)</p>
-          <p>10.0 G.P.A</p>
-        </div>
-        <div class="service-item">
-          <div class="icon"><img src="https://img.icons8.com/bubbles/100/000000/services.png" /></div>
-          <h2>Intermediate</h2>
-          <p> completed my inter(+1,+2) in Narayana jr college.</p>
-          <p>Vijayawada,Andhra pradesh</p>
-          <p>year of passing out-2021</p>
-          <p>marks : 988/1000</p>
-        </div>
-        <div class="service-item">
-          <div class="icon"><img src="https://img.icons8.com/bubbles/100/000000/services.png"/></div>
-          <h2>B.tech</h2>
-          <p>B.Tech vit-AP Pvt Uni(CSE). VIT-AP University. G-30, inavolu , beside AP secretariat amaravati, Andhra pradesh 522020 Expected Year of passing out (2025)</p>
-        </div>
-      </div>
-    </div>
-  </section>
-  <!-- End Service Section -->
-
-  
-  <!-- About Section -->
-  <section id="about">
-    <div class="about container">
-      <div class="col-left">
-        <div class="about-img">
-          <img src="images/spidy.jpg" alt="img">
-        </div>
-      </div>
-      <div class="col-right">
-        <h1 class="section-title">About <span>me</span></h1>
-        <h2>Student/Beginner</h2>
-        <p>Hello,<br>My self Nithin Akireddy.I am from nuzvid,Andhra Pradesh.Currently, Fresher at VIT,Amaravathi.I have chosen Computer science engineering(core).I am very passionate about coding.I love chilling out with friends and listening music.I am good at this other than coding.Present, I am into Phyton,Java,HTML and CSS.Currently, member of CSI chapter.My goal is to be recruited in a very good reputated company.</p>
-        <a href="#" class="cta">Download Resume</a>
-      </div>
-    </div>
-  </section>
-  <!-- End About Section -->
-
-  <!-- Contact Section -->
-  <section id="contact">
-    <div class="contact container">
       <div>
-        <h1 class="section-title">Contact <span>info</span></h1>
-      </div>
-      <div class="contact-items">
-        <div class="contact-item">
-          <div class="icon"><img src="https://img.icons8.com/bubbles/100/000000/phone.png" /></div>
-          <div class="contact-info">
-            <h1>Phone</h1>
-            <h2>+91 9121406067</h2>
-          </div>
-        </div>
-        <div class="contact-item">
-          <div class="icon"><img src="https://img.icons8.com/bubbles/100/000000/new-post.png" /></div>
-          <div class="contact-info">
-            <h1>Email</h1>
-            <h2>nithin.21bce9395@vitapstudent.ac.in</h2>
-          </div>
-        </div>
-        <div class="contact-item">
-          <div class="icon"><img src="https://img.icons8.com/bubbles/100/000000/map-marker.png" /></div>
-          <div class="contact-info">
-            <h1>Address</h1>
-            <h2>nuzvid,eluru district, Andhrapradesh</h2>
-          </div>
-        </div>
+        <h3>Currently</h3>
+        <p>Lead Software Development Engineer at Kimaru.ai, since May 2026.</p>
       </div>
     </div>
-  </section>
-  <!-- End Contact Section -->
-
-  <!-- Footer -->
-  <section id="footer">
-    <div class="footer container">
-      <div class="brand">
-        <h1><span>N</span>ithin <span>A</span>kireddy</h1>
-      </div>
-      <h2>Your Complete Web Solution</h2>
-      <div class="social-icon">
-        <div class="social-item">
-          <a href="https://www.facebook.com/Nithin Akireddy/" target="_blank"><img src="https://img.icons8.com/bubbles/100/000000/facebook-new.png" /></a>
-        </div>
-        <div class="social-item">
-          <a href="https://www.instagram.com/nithin_akireddy/" target="_blank"><img src="https://img.icons8.com/bubbles/100/000000/instagram-new.png" /></a>
-        </div>
-      </div>
-      <p>Copyright © 2020 Nithin. All rights reserved</p>
+    <p class="foot__big" aria-hidden="true" data-reveal>Nithin Akireddy</p>
+    <div class="foot__base">
+      <p>© 2026 Nithin Akireddy. Written by hand in HTML, CSS and JavaScript.</p>
+      <p><button type="button" data-palette>Jump to</button> or <a href="#top">back to top</a></p>
     </div>
-  </section>
-  <!-- End Footer -->
-  <script src="./app.js"></script>
+  </div>
+</footer>
+<dialog class="palette" aria-label="Jump to a section">
+  <input type="text" class="palette__in" placeholder="Jump to a section or link" aria-label="Jump to" role="combobox" aria-expanded="true" aria-controls="palette-list" autocomplete="off" spellcheck="false">
+  <ul id="palette-list" role="listbox" class="palette__list"></ul>
+  <p class="palette__hint">Up and down to move, Enter to go, Esc to close</p>
+</dialog>
+<script src="site.js" defer></script>
+<script src="bg.js" defer></script>
 </body>
-
 </html>
